@@ -1,0 +1,20 @@
+# macOS junk
+.DS_Store
+
+# Built files, made again by build.sh
+build/
+new/
+*.app
+*.tgz
+*.zip
+
+# Private data and signing keys. These should never be uploaded.
+signing/
+*.keychain
+*.keychain-db
+*.p12
+*.pem
+activity.json
+memory.txt
+reminders.json
+shortcuts.txt
