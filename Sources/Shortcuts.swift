@@ -5,8 +5,8 @@ enum Shortcuts {
     static let path = Bridge.folder + "/shortcuts.txt"
 
     static let starter = """
-    # Your Mo shortcuts. One per line:   phrase = what to do
-    # Say "Mo, study mode" to run the one below. Save this file after changing it.
+    # Your Momo shortcuts. One per line:   phrase = what to do
+    # Say "Hey Momo, study mode" to run the one below. Save this file after changing it.
     # Lines that start with # are ignored.
 
     study mode = Open Notes, then open Spotify

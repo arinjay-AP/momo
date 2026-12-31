@@ -27,7 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var icon = ""
     private var iconTimer: Timer?
     private var dictationApp: pid_t?
-    /// How many times in a row it has listened without hearing "Mo".
+    /// How many times in a row it has listened without hearing "Momo".
     private var followUps = 0
     private var questions = 0
     private var lastAnswer = ""
@@ -62,7 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if bridged {
             startShortcut()
         } else {
-            overlay.show("Mo couldn't open its bridge. Quit and open it again.", for: 8)
+            overlay.show("Momo couldn't open its bridge. Quit and open it again.", for: 8)
         }
         openAtLoginOnce()
         claude.warmUp()
@@ -131,7 +131,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tools.reminders.start()
     }
 
-    /// Reminders wait while the screen is locked or Mo is busy with you.
+    /// Reminders wait while the screen is locked or Momo is busy with you.
     private func sayHeld() {
         guard !held.isEmpty, !locked else { return }
         guard !claude.busy, !speaking, !speech.isListening else {
@@ -157,7 +157,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         if !asked {
             Tools.askForPermission()
-            overlay.show("Turn on Mo in System Settings > Privacy & Security > Accessibility")
+            overlay.show("Turn on Momo in System Settings > Privacy & Security > Accessibility")
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.startShortcut(asked: true) }
     }
@@ -205,7 +205,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func say(_ text: String) {
-        // Stop listening while talking, or Mo would hear itself.
+        // Stop listening while talking, or Momo would hear itself.
         speaking = true
         updateWake()
         speaker.speak(text) { [weak self] in
@@ -216,11 +216,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    /// Listens for a few seconds without needing "Mo". At most three times in a row, so a
+    /// Listens for a few seconds without needing "Momo". At most three times in a row, so a
     /// TV or other people can't keep it going.
     private func listenForMore() {
         updateWake()
-        // A question from Mo, as in a quiz, expects an answer, so it may go on for longer.
+        // A question from Momo, as in a quiz, expects an answer, so it may go on for longer.
         let asked = lastAnswer.hasSuffix("?")
         guard byVoice, wakeOn, !locked, followUps < 3 || asked && questions < 20 else { return }
         byVoice = false
@@ -237,7 +237,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private static func question(_ text: String) -> Bool {
         let alert = NSAlert()
-        alert.messageText = "Mo is asking first"
+        alert.messageText = "Momo is asking first"
         alert.informativeText = text
         alert.addButton(withTitle: "No")
         alert.addButton(withTitle: "Yes")
@@ -248,7 +248,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func ready() {
         updateWake()
-        overlay.show(wakeOn ? "Mo is ready. Say \"Mo\", then what you want." : "Mo is ready. Hold \\ and backspace, then speak.", for: 4)
+        overlay.show(wakeOn ? "Momo is ready. Say \"Hey Momo\", then what you want." : "Momo is ready. Hold \\ and backspace, then speak.", for: 4)
     }
 
     private func askPermission() {
@@ -308,7 +308,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if speech.isListening { return ("mic.fill", "Listening to you") }
         if speaking { return ("speaker.wave.2.fill", "Talking") }
         if claude.busy { return ("hourglass", "Working") }
-        if speech.isWaiting { return ("waveform", "Waiting for \"Mo\"") }
+        if speech.isWaiting { return ("waveform", "Waiting for \"Hey Momo\"") }
         return ("mic.slash", "Not listening")
     }
 
@@ -316,9 +316,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let now = activity
         guard now.icon != icon else { return }
         icon = now.icon
-        menuBarItem?.button?.image = NSImage(systemSymbolName: now.icon, accessibilityDescription: "Mo: " + now.text)
-        menuBarItem?.button?.toolTip = "Mo: " + now.text
-        stateItem?.title = "Mo is: " + now.text
+        menuBarItem?.button?.image = NSImage(systemSymbolName: now.icon, accessibilityDescription: "Momo: " + now.text)
+        menuBarItem?.button?.toolTip = "Momo: " + now.text
+        stateItem?.title = "Momo is: " + now.text
     }
 
     // MARK: Menu
@@ -328,25 +328,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func addMenu() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "Mo")
+        item.button?.image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "Momo")
         let menu = NSMenu()
         menu.delegate = self
-        stateItem = menu.addItem(withTitle: "Mo is starting", action: nil, keyEquivalent: "")
-        menu.addItem(withTitle: "Say \"Mo\", or hold \\ and backspace", action: nil, keyEquivalent: "")
+        stateItem = menu.addItem(withTitle: "Momo is starting", action: nil, keyEquivalent: "")
+        menu.addItem(withTitle: "Say \"Hey Momo\", or hold \\ and backspace", action: nil, keyEquivalent: "")
         add("Stop Claude", #selector(stopClaude), to: menu)
         menu.addItem(.separator())
         add("Activity...", #selector(showActivity), to: menu)
         add("Edit Shortcuts...", #selector(editShortcuts), to: menu)
         add("Edit Memory...", #selector(editMemory), to: menu)
         menu.addItem(.separator())
-        wakeItem = add("Listen for \"Mo\"", #selector(toggleWake), to: menu)
+        wakeItem = add("Listen for \"Hey Momo\"", #selector(toggleWake), to: menu)
         replyItem = add("Speak Replies", #selector(toggleReplies), to: menu)
         let voices = menu.addItem(withTitle: "Voice", action: nil, keyEquivalent: "")
         voices.submenu = voiceMenu
         chatItem = add("Allow Claude Chats for 1 Hour", #selector(toggleChat), to: menu)
         loginItem = add("Open at Login", #selector(toggleLogin), to: menu)
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Mo", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit Momo", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
         menuBarItem = item
     }
@@ -414,7 +414,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func toggleWake() {
         UserDefaults.standard.set(!wakeOn, forKey: "wake")
         updateWake()
-        overlay.show(wakeOn ? "Waiting for \"Mo\"" : "The microphone is off until you hold \\ and backspace", for: 3)
+        overlay.show(wakeOn ? "Waiting for \"Hey Momo\"" : "The microphone is off until you hold \\ and backspace", for: 3)
     }
 
     @objc private func toggleChat() { chat.set(!chat.isOn) }

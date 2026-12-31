@@ -1,6 +1,6 @@
 import Foundation
 
-/// Runs Claude Code in the background on your Claude plan. Claude gets Mo's tools and nothing
+/// Runs Claude Code in the background on your Claude plan. Claude gets Momo's tools and nothing
 /// else: no shell, no file access. It is started early and kept open, so answers come faster.
 @MainActor
 final class ClaudeSession {
@@ -14,10 +14,11 @@ final class ClaudeSession {
     private var commands = 0
 
     private static let prompt = """
-    You are Mo. You control the user's Mac with the mo tools and carry out what they say out loud.
+    You are Momo. You control the user's Mac with the momo tools and carry out what they say out loud.
     Be fast: use as few steps as possible. Tools that act return the new screen, so read it again only if you must.
     To open or close something, click its button if there is one. Use a shortcut such as cmd+n or cmd+w if there isn't.
     Press return to send a message only if the user asked to send it.
+    Never change who can see something, such as making a repository, post or file public. Tell the user to do that themselves.
     Prefer opening a web address directly over clicking through a site.
     Do exactly what was asked and nothing extra. The words come from speech, so allow for misheard words.
     If the request is unclear, ask one short question and stop.
@@ -51,7 +52,7 @@ final class ClaudeSession {
 
     func warmUp() {
         guard process == nil, let claude = Self.findClaude() else { return }
-        let server: [String: Any] = ["mcpServers": ["mo": ["command": Bundle.main.executablePath ?? "", "args": ["--mcp"]] as [String: Any]]]
+        let server: [String: Any] = ["mcpServers": ["momo": ["command": Bundle.main.executablePath ?? "", "args": ["--mcp"]] as [String: Any]]]
         guard let data = try? JSONSerialization.data(withJSONObject: server) else { return }
 
         let process = Process()
@@ -60,7 +61,7 @@ final class ClaudeSession {
             "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
             "--model", "sonnet", "--effort", "low", "--system-prompt", Self.prompt + Self.remembered(),
             "--tools", "", "--mcp-config", String(decoding: data, as: UTF8.self), "--strict-mcp-config",
-            "--allowedTools", "mcp__mo", "--permission-mode", "dontAsk",
+            "--allowedTools", "mcp__momo", "--permission-mode", "dontAsk",
             "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence",
         ]
         process.currentDirectoryURL = URL(fileURLWithPath: Bridge.folder)
@@ -155,7 +156,7 @@ final class ClaudeSession {
     }
 
     private static func describe(_ tool: String, _ input: [String: Any]) -> String {
-        switch tool.replacingOccurrences(of: "mcp__mo__", with: "") {
+        switch tool.replacingOccurrences(of: "mcp__momo__", with: "") {
         case "open_app": return "Opening \(input["name"] as? String ?? "app")..."
         case "open_url": return "Opening \(URL(string: input["url"] as? String ?? "")?.host ?? "page")..."
         case "read_screen": return "Reading the screen..."

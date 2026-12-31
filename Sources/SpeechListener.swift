@@ -1,7 +1,7 @@
 import AVFoundation
 import Speech
 
-/// Decides which words are meant for Mo. It works in two ways: while you hold the shortcut, and by
+/// Decides which words are meant for Momo. It works in two ways: while you hold the shortcut, and by
 /// waiting for its name. Words heard while waiting are dropped. Only what follows the name is passed on.
 final class SpeechListener {
     var onWake: (() -> Void)?
@@ -332,14 +332,14 @@ final class SpeechListener {
     }
 
     /// More spellings can be added without rebuilding:
-    /// defaults write local.mickey.agent wakeWords -array "spelling one" "spelling two"
+    /// defaults write local.mo.app wakeWords -array "spelling one" "spelling two"
     private static var extraSpellings: [String] {
         UserDefaults.standard.stringArray(forKey: "wakeWords") ?? []
     }
 
     // MARK: Testing
 
-    /// Only while testing, and only in memory: defaults write local.mickey.agent testing -bool YES
+    /// Only while testing, and only in memory: defaults write local.mo.app testing -bool YES
     private var recent: [String] = []
     private func remember(_ note: String) {
         guard UserDefaults.standard.bool(forKey: "testing") else { return recent = [] }
@@ -358,8 +358,8 @@ private final class Microphone {
     private(set) var name = "none"
     private let session = AVCaptureSession()
     private let output = AVCaptureAudioDataOutput()
-    private let control = DispatchQueue(label: "mickey.microphone")
-    private let sound = DispatchQueue(label: "mickey.sound")
+    private let control = DispatchQueue(label: "momo.microphone")
+    private let sound = DispatchQueue(label: "momo.sound")
     private static let builtIn = Int32(bitPattern: 0x626C_746E) // "bltn"
 
     init() {

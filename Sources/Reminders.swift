@@ -1,6 +1,6 @@
 import Foundation
 
-/// Timers and reminders. They only go off while Mo is running. Ones missed during sleep go off on waking.
+/// Timers and reminders. They only go off while Momo is running. Ones missed during sleep go off on waking.
 final class Reminders {
     struct Item: Codable, Equatable {
         let time: Date

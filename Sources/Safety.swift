@@ -2,18 +2,18 @@ import Foundation
 
 /// The rules Claude cannot talk its way around. They run here, after Claude has decided.
 enum Safety {
-    /// Mo never reads or touches these apps.
+    /// Momo never reads or touches these apps.
     private static let privateApps: Set<String> = [
         "passwords", "keychain access", "1password", "bitwarden", "keepassxc", "dashlane", "lastpass",
         "proton pass", "securityagent", "loginwindow",
     ]
-    /// Security settings and permission windows are yours alone. Mo can open System Settings
+    /// Security settings and permission windows are yours alone. Momo can open System Settings
     /// for you, but it never reads, clicks, types or presses keys there, even if you say yes.
     private static let settingsApps: Set<String> = [
         "system settings", "system preferences", "usernotificationcenter", "universalaccessauthwarn",
         "coreservicesuiagent", "directory utility", "profiles", "wireless diagnostics",
     ]
-    /// Typing here would run code, so Mo never types in them.
+    /// Typing here would run code, so Momo never types in them.
     private static let terminals: Set<String> = ["terminal", "iterm", "iterm2", "warp", "ghostty", "kitty", "alacritty", "script editor"]
 
     private static let riskyWords: Set<String> = [
@@ -21,8 +21,11 @@ enum Safety {
         "transfer", "subscribe", "unsubscribe", "post", "publish", "share", "submit", "confirm", "install",
         "uninstall", "reset", "logout", "signout", "unlock", "allow", "authorize", "approve", "accept", "agree",
         "block", "call", "reply", "forward",
+        // These change who can see something, or can't easily be undone.
+        "public", "visibility", "archive", "merge", "deploy", "release", "deactivate", "disable", "revoke", "leave",
+        "invite", "grant", "donate", "withdraw", "deposit", "upgrade", "downgrade",
     ]
-    private static let riskyPhrases = ["sign out", "log out", "place order", "empty trash", "turn off", "shut down", "restart", "don't save"]
+    private static let riskyPhrases = ["i have read", "i understand", "make this repository", "sign out", "log out", "place order", "empty trash", "turn off", "shut down", "restart", "don't save"]
 
     private static let safeKeys: Set<String> = [
         "escape", "tab", "shift+tab", "up", "down", "left", "right", "space", "pageup", "pagedown", "home", "end",

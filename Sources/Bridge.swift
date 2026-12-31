@@ -2,17 +2,17 @@ import Darwin
 import Foundation
 import Security
 
-/// How Claude reaches the running Mo app: a private file socket on this Mac that only your
+/// How Claude reaches the running Momo app: a private file socket on this Mac that only your
 /// user account can open. Nothing listens on the network.
 enum Bridge {
-    static let folder = NSHomeDirectory() + "/Library/Application Support/Mickey"
-    static let path = folder + "/mickey.sock"
+    static let folder = NSHomeDirectory() + "/Library/Application Support/Momo"
+    static let path = folder + "/momo.sock"
 
     // MARK: The app's side
 
     enum Caller { case own, claudeApp, stranger }
 
-    /// Mo's own Claude is always let in. The Claude app needs your yes. Everything else is refused.
+    /// Momo's own Claude is always let in. The Claude app needs your yes. Everything else is refused.
     static func serve(allowClaudeApp: @escaping () -> Bool, _ handle: @escaping (String, [String: Any], @escaping (Tools.Reply) -> Void) -> Void) -> Bool {
         try? FileManager.default.createDirectory(atPath: folder, withIntermediateDirectories: true,
                                                  attributes: [.posixPermissions: 0o700])
@@ -30,7 +30,7 @@ enum Bridge {
                     while let line = readLine(from: client), let request = object(line) {
                         let onlyStatus = request["tool"] as? String == "status"
                         guard caller == .own || caller == .claudeApp && (onlyStatus || allowClaudeApp()) else {
-                            let answer = caller == .stranger ? "Refused. Mo only listens to you and to Claude." : "You didn't allow Claude chats to control this Mac."
+                            let answer = caller == .stranger ? "Refused. Momo only listens to you and to Claude." : "You didn't allow Claude chats to control this Mac."
                             guard write(["ok": false, "text": answer], to: client) else { break }
                             continue
                         }
@@ -51,7 +51,7 @@ enum Bridge {
     }
 
     /// Finds out which program is on the other end by asking macOS, not the program.
-    /// It follows the chain of who started whom, up to Mo or the real Claude app.
+    /// It follows the chain of who started whom, up to Momo or the real Claude app.
     private static func who(_ client: Int32) -> Caller {
         var pid: pid_t = 0
         var size = socklen_t(MemoryLayout<pid_t>.size)
@@ -84,10 +84,10 @@ enum Bridge {
         let client = socket(AF_UNIX, SOCK_STREAM, 0)
         defer { close(client) }
         guard withAddress({ connect(client, $0, $1) }) == 0 else {
-            return Tools.Reply(ok: false, text: "Mo isn't running. Open the Mo app first.")
+            return Tools.Reply(ok: false, text: "Momo isn't running. Open the Momo app first.")
         }
         guard write(["tool": tool, "args": args], to: client), let line = readLine(from: client),
-              let reply = object(line) else { return Tools.Reply(ok: false, text: "Mo didn't answer.") }
+              let reply = object(line) else { return Tools.Reply(ok: false, text: "Momo didn't answer.") }
         return Tools.Reply(ok: reply["ok"] as? Bool ?? false, text: reply["text"] as? String ?? "")
     }
 
@@ -102,7 +102,7 @@ enum Bridge {
                 answer["result"] = [
                     "protocolVersion": params["protocolVersion"] as? String ?? "2025-06-18",
                     "capabilities": ["tools": [String: Any]()],
-                    "serverInfo": ["name": "mo", "version": "0.2"],
+                    "serverInfo": ["name": "momo", "version": "0.2"],
                 ] as [String: Any]
             case "ping": answer["result"] = [String: Any]()
             case "tools/list": answer["result"] = ["tools": Tools.definitions]

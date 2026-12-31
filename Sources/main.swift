@@ -6,7 +6,7 @@ let arguments = Array(CommandLine.arguments.dropFirst())
 if arguments.first == "--mcp" {
     Bridge.runMCP()
 } else if arguments.first == "--call", arguments.count >= 2 {
-    // Example: Mo --call open_app '{"name":"Notes"}'
+    // Example: Momo --call open_app '{"name":"Notes"}'
     let args = arguments.count > 2 ? Bridge.object(Data(arguments[2].utf8)) ?? [:] : [:]
     let reply = Bridge.send(arguments[1], args)
     print(reply.text)

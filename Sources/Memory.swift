@@ -1,6 +1,6 @@
 import Foundation
 
-/// Things you asked Mo to remember, in a plain text file you can edit.
+/// Things you asked Momo to remember, in a plain text file you can edit.
 enum Memory {
     static let path = Bridge.folder + "/memory.txt"
     private static let limit = 100
@@ -32,7 +32,7 @@ enum Memory {
     static func add(_ fact: String) -> String {
         let line = fact.components(separatedBy: .newlines).joined(separator: " ").trimmingCharacters(in: .whitespaces)
         guard !line.isEmpty, line.count <= 300, !line.hasPrefix("#") else { return "That can't be saved." }
-        guard !isSecret(line) else { return "Not saved. Mo doesn't keep passwords, codes, card numbers or ID numbers." }
+        guard !isSecret(line) else { return "Not saved. Momo doesn't keep passwords, codes, card numbers or ID numbers." }
         var all = load()
         guard !all.contains(line) else { return "Already saved." }
         guard all.count < limit else { return "The memory is full. Remove something first." }
@@ -53,7 +53,7 @@ enum Memory {
     static func createIfMissing() { if !FileManager.default.fileExists(atPath: path) { _ = save([]) } }
 
     private static func save(_ facts: [String]) -> Bool {
-        let text = "# What Mo remembers about you. One per line. Delete a line to make it forget.\n" + facts.map { $0 + "\n" }.joined()
+        let text = "# What Momo remembers about you. One per line. Delete a line to make it forget.\n" + facts.map { $0 + "\n" }.joined()
         return FileManager.default.createFile(atPath: path, contents: Data(text.utf8), attributes: [.posixPermissions: 0o600])
     }
 }

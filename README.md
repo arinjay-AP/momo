@@ -1,52 +1,64 @@
-# Mo 0.12
+# Momo
 
-A bridge that lets Claude control this Mac.
+**Your Mac, on voice.** Say *"Hey Momo, open Spotify"* and watch it happen.
 
-- **By voice:** say "Mo", then what you want. Or hold `\` then backspace, speak, let go. Your words go to Claude Code, which uses Mo's tools.
-- **From a Claude chat:** the Claude desktop app can use Mo after you say yes. That lasts 1 hour.
+Momo lives in your menu bar, listens for its name, and uses Claude to click, type and find things for you.
+Native Swift, no tracking, and your voice stays on your Mac.
 
-Build and open it with `bash build.sh`. Press the shortcut again to stop Claude.
+## Try saying
 
-## What you can say
-- "Remind me in 20 minutes to call home", "what timers are set", "cancel the first one"
-- "Volume down", "set the volume to 30", "pause the music", "next song", "brightness up"
-- "Dictate", then talk. It types your exact words without Claude. "New line" and "stop dictation" work.
-- "Explain this page simply", "quiz me on this page"
-- "Find my latest PDF", "open the second one". Claude sees file names, folders and dates, not what is inside.
-- "Remember that my exam is on Monday", "forget my exam"
+| Say | Momo does |
+|---|---|
+| "Hey Momo, open Spotify" | Opens apps and websites |
+| "Hey Momo, click the search box and type physics notes" | Clicks, types and scrolls |
+| "Hey Momo, start dictation" | Types what you say, in any app |
+| "Hey Momo, quiz me on this page" | Reads the page and asks you questions |
+| "Hey Momo, explain this simply" | Explains what's on screen, out loud |
+| "Hey Momo, remind me in 20 minutes to call home" | Sets timers and reminders |
+| "Hey Momo, find my latest PDF" | Finds files by name, type or date |
+| "Hey Momo, next song" | Controls music, volume and brightness |
+| "Hey Momo, remember that my exam is on Monday" | Remembers it for later |
 
-## In the menu
-- The icon shows whether Mo is waiting, listening, working or talking.
-- **Activity:** what Mo did and when. Saved only in `activity.json` in its own folder on this Mac. Typed text isn't saved.
-- **Edit Shortcuts:** your own phrases, one per line, like `study mode = Open Notes, then open Spotify`.
-- **Voice:** pick how Mo sounds. Better voices are a free download from Apple.
-- **Speak Replies**, **Listen for "Mo"** and **Open at Login** can be turned on and off.
+Prefer keys? Hold `\` and backspace while you speak.
 
-After it answers, Mo listens for about 6 seconds more, so you can carry on without saying its name.
+## More in the menu bar
 
-## What Claude can do
-Open apps and web pages, read the names of things in the front window, click, type, press keys and scroll.
-It has no shell, no file access and takes no screenshots.
+- **Your own shortcuts:** `study mode = Open Notes, then open Spotify`
+- **Activity:** everything Momo did, and when
+- **Voices:** pick how Momo sounds
+- **Live icon:** see if it's waiting, listening, working or talking
 
-## Who can give commands
-- Whoever can speak near the Mac. It can't tell voices apart.
-- Its own Claude, and the real Claude app after you say yes. Mo checks this with Apple's signature.
-- Every other program is refused.
+## Install
 
-## Rules in the code (Safety.swift)
-- Asks you before sending, deleting, paying, posting, installing and similar
-- Opening, closing and Return don't ask. In chat apps and web forms, Return still asks unless your command said to send or search
-- Never changes security settings or permissions. It can open System Settings but can't read or click anything there
-- Never touches password apps or password fields, and never types in Terminal
-- These rules go by button names, so they can miss something. Watch it work.
+You need macOS 26 or later, Apple's Command Line Tools (`xcode-select --install`), and
+[Claude Code](https://code.claude.com) signed in with your own plan.
 
-## The shortcut
-macOS has no built-in shortcut for two ordinary keys, so key presses pass through Mo while it looks for these two.
-It never saves or sends them (`HotKey.swift`).
+```bash
+git clone https://github.com/arinjay-AP/momo.git
+cd momo
+bash make-key.sh   # once, so updates keep your permissions
+bash build.sh      # tests, builds and opens Momo
+```
 
-## What leaves this Mac
-Your words and the text of the window in use go to Anthropic through Claude Code. Your voice stays here.
-While it waits for "Mo", the microphone is on. What it hears is checked on this Mac and dropped at once.
-It uses the Mac's own microphone, so AirPods keep their music quality.
-Turn that off in the menu. It pauses while the screen is locked.
-Mo itself has no tracking and makes no network requests. Its bridge is a file only your account can open.
+Allow **Accessibility**, **Microphone** and **Speech Recognition** when macOS asks, then say "Hey Momo".
+
+## How it works
+
+1. Your Mac turns your voice into text, using Apple's on-device speech.
+2. Your request goes to Claude Code, which picks from a short list of tools.
+3. Momo checks each step against its [safety rules](Sources/Safety.swift), then does it.
+
+## Safety and privacy
+
+- Momo asks before buttons like Send, Delete, Pay or Make public.
+- It stays out of System Settings, password apps, password fields and Terminal.
+- Requests go to Anthropic through Claude Code, along with the text of the window in front, file names or saved facts when they're
+  needed. Dictation and everything Momo hears before its name stay on your Mac.
+- Accessibility lets Momo click and type for you, and it answers to any voice nearby. It's an early version, so keep an eye on it
+  while it works.
+
+To remove it, quit Momo and delete `~/Applications/Momo.app` and `~/Library/Application Support/Momo`.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Arinjay Pareek. Not affiliated with Anthropic or Apple.

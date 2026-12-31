@@ -1,7 +1,7 @@
 import AppKit
 import ApplicationServices
 
-/// Everything Claude can do through Mo. If it is not here, Claude cannot do it with Mo.
+/// Everything Claude can do through Momo. If it is not here, Claude cannot do it with Momo.
 /// Runs on one background queue, so actions never overlap.
 final class Tools {
     struct Reply {
@@ -27,7 +27,7 @@ final class Tools {
         tool("read_page", "Read all the text in the front window, including parts scrolled out of view. For explaining, summarising or quizzing.", [:], []),
         tool("mac_control", "Change volume, music or brightness. play_pause is a toggle. value is 0 to 100 for volume.",
              ["action": ["type": "string", "enum": MacControls.actions], "value": ["type": "integer"]], ["action"]),
-        tool("set_reminder", "Set a timer or reminder that Mo says out loud. Give seconds from now, or at as YYYY-MM-DD HH:MM.",
+        tool("set_reminder", "Set a timer or reminder that Momo says out loud. Give seconds from now, or at as YYYY-MM-DD HH:MM.",
              ["message": ["type": "string"], "seconds": ["type": "integer"], "at": ["type": "string"]], ["message"]),
         tool("list_reminders", "List the timers and reminders that are set, with numbers.", [:], []),
         tool("cancel_reminder", "Cancel one by its number from list_reminders.", ["number": ["type": "integer"]], ["number"]),
@@ -39,7 +39,7 @@ final class Tools {
         tool("forget", "Remove a saved fact, using words from it, only when the user asks.", ["fact": ["type": "string"]], ["fact"]),
     ]
 
-    private let queue = DispatchQueue(label: "mickey.tools")
+    private let queue = DispatchQueue(label: "momo.tools")
     private let reader = ScreenReader()
     private let files = Files()
     let reminders = Reminders()
@@ -59,13 +59,13 @@ final class Tools {
 
         guard AXIsProcessTrusted() else {
             Self.askForPermission()
-            return no("Mo needs Accessibility permission: System Settings > Privacy & Security > Accessibility.")
+            return no("Momo needs Accessibility permission: System Settings > Privacy & Security > Accessibility.")
         }
         guard let app = NSWorkspace.shared.frontmostApplication else { return no("No app is in front.") }
         let appName = app.localizedName ?? ""
-        guard !Safety.isPrivate(app: appName) else { return no("Mo never touches \(appName).") }
+        guard !Safety.isPrivate(app: appName) else { return no("Momo never touches \(appName).") }
         guard !Safety.isSettings(app: appName) else {
-            return no("Mo never changes settings or permissions. The user has to do this themselves. Stop here.")
+            return no("Momo never changes settings or permissions. The user has to do this themselves. Stop here.")
         }
 
         switch name {
@@ -107,7 +107,7 @@ final class Tools {
         case .none: return no("No installed app is called \"\(name)\".")
         case .several(let names): return no("Several apps match: \(names.joined(separator: ", ")).")
         case .found(let match):
-            guard !Safety.isPrivate(app: match) else { return no("Mo never touches \(match).") }
+            guard !Safety.isPrivate(app: match) else { return no("Momo never touches \(match).") }
             guard let url = apps[match] else { return no("Not found.") }
             if let reply = openFromDock(match, url) { return reply }
             return launch(match) { finished in
@@ -185,7 +185,7 @@ final class Tools {
 
     private func click(_ number: Int?, app: NSRunningApplication, appName: String) -> Reply {
         guard let item = item(number, in: app) else { return no("That item is gone. Read the screen again.") }
-        guard !Safety.isTerminal(app: appName) else { return no("Mo doesn't control \(appName).") }
+        guard !Safety.isTerminal(app: appName) else { return no("Momo doesn't control \(appName).") }
         if Safety.clickNeedsYes(name: item.name, app: appName) {
             let what = item.name.isEmpty ? "an unnamed \(item.role.dropFirst(2).lowercased())" : "\"\(item.name.prefix(80))\""
             guard confirmed("Click \(what) in \(appName)?", back: app) else { return no("The user said no. Stop here.") }
@@ -226,7 +226,7 @@ final class Tools {
 
     private func type(_ text: String, into number: Int?, app: NSRunningApplication, appName: String) -> Reply {
         guard !text.isEmpty else { return no("No text given.") }
-        guard !Safety.isTerminal(app: appName) else { return no("Mo never types in \(appName).") }
+        guard !Safety.isTerminal(app: appName) else { return no("Momo never types in \(appName).") }
         if let number {
             guard let item = item(number, in: app) else { return no("That item is gone. Read the screen again.") }
             guard ["AXTextField", "AXTextArea", "AXSearchField", "AXComboBox"].contains(item.role) else {
@@ -240,7 +240,7 @@ final class Tools {
             }
         }
         let role = ScreenReader.focusedRole(pid: app.processIdentifier)
-        guard role != "AXSecureTextField" else { return no("Mo never types in password fields.") }
+        guard role != "AXSecureTextField" else { return no("Momo never types in password fields.") }
         if text.contains(where: \.isNewline), Safety.newLineNeedsYes(
             app: appName, role: role, field: ScreenReader.focusedName(pid: app.processIdentifier), request: spoken) {
             guard confirmed("Type this in \(appName)? The line breaks could send it.\n\n\(text.prefix(300))", back: app) else {
@@ -268,7 +268,7 @@ final class Tools {
 
     private func press(_ text: String, app: NSRunningApplication, appName: String) -> Reply {
         guard let key = Keys.parse(text) else { return no("Unknown key \"\(text)\".") }
-        guard !Safety.isTerminal(app: appName) else { return no("Mo never presses keys in \(appName).") }
+        guard !Safety.isTerminal(app: appName) else { return no("Momo never presses keys in \(appName).") }
         let role = ScreenReader.focusedRole(pid: app.processIdentifier)
         if Safety.keyNeedsYes(key.name, app: appName, role: role, field: ScreenReader.focusedName(pid: app.processIdentifier), request: spoken) {
             guard confirmed("Press \(key.name) in \(appName)?", back: app) else { return no("The user said no. Stop here.") }

@@ -1,6 +1,6 @@
 import AVFoundation
 
-/// Reads Mo's answers out loud with a voice that is already on this Mac.
+/// Reads Momo's answers out loud with a voice that is already on this Mac.
 /// Some newer voices only work through macOS's own `say` command, so it can use both.
 final class Speaker: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sendable {
     struct Choice: Equatable {

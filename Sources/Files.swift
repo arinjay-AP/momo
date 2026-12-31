@@ -64,11 +64,11 @@ final class Files {
             return "[\(number + 1)] \(file.key.lastPathComponent) (in \(folder.isEmpty ? "home folder" : String(folder)), changed \(format.string(from: file.value)))"
         }
         lines.insert(lines.isEmpty ? "No files found." : "Newest first:", at: 0)
-        if !closed.isEmpty { lines.append("Mo isn't allowed to look in: \(closed.joined(separator: ", ")). Only the user can change that.") }
+        if !closed.isEmpty { lines.append("Momo isn't allowed to look in: \(closed.joined(separator: ", ")). Only the user can change that.") }
         return Tools.Reply(ok: true, text: lines.joined(separator: "\n"))
     }
 
-    /// Nil if macOS doesn't let Mo look in this folder.
+    /// Nil if macOS doesn't let Momo look in this folder.
     private static func look(in folder: URL, name: String, kind: String?) -> [URL: Date]? {
         guard (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) != nil else { return nil }
         let words = AppMatcher.words(in: name)
@@ -96,7 +96,7 @@ final class Files {
             return Tools.Reply(ok: true, text: "Showed \(url.lastPathComponent) in Finder.")
         }
         guard Self.mayOpen(url) else {
-            return Tools.Reply(ok: false, text: "Mo doesn't open files that can run something. It can show it in Finder instead.")
+            return Tools.Reply(ok: false, text: "Momo doesn't open files that can run something. It can show it in Finder instead.")
         }
         return DispatchQueue.main.sync { NSWorkspace.shared.open(url) }
             ? Tools.Reply(ok: true, text: "Opened \(url.lastPathComponent).") : Tools.Reply(ok: false, text: "It couldn't be opened.")

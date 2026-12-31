@@ -22,7 +22,7 @@ final class HotKey {
             }, userInfo: me) else { return false }
         self.tap = tap
         let source = CFMachPortCreateRunLoopSource(nil, tap, 0)
-        // Its own thread, so a busy Mo never slows down your typing.
+        // Its own thread, so a busy Momo never slows down your typing.
         let thread = Thread {
             CFRunLoopAddSource(CFRunLoopGetCurrent(), source, .commonModes)
             CFRunLoopRun()

@@ -66,7 +66,7 @@ enum MacControls {
 
     /// Presses one of the special keys in the top row of the keyboard.
     private static func key(_ code: Int, _ done: String, times: Int = 1) -> Tools.Reply {
-        guard AXIsProcessTrusted() else { return Tools.Reply(ok: false, text: "Mo needs Accessibility permission.") }
+        guard AXIsProcessTrusted() else { return Tools.Reply(ok: false, text: "Momo needs Accessibility permission.") }
         for _ in 0..<times {
             for down in [true, false] {
                 DispatchQueue.main.sync {

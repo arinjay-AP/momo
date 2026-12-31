@@ -1,6 +1,6 @@
 import AppKit
 
-/// What Mo did and when. Kept in one file on this Mac, never sent anywhere.
+/// What Momo did and when. Kept in one file on this Mac, never sent anywhere.
 /// It notes how many characters were typed, not the text itself.
 @MainActor
 final class ActivityLog {
@@ -65,7 +65,7 @@ final class ActivityLog {
         return entries.reversed().map { entry in
             var lines = [format.string(from: entry.time) + "   " + entry.request]
             lines += entry.steps.map { "     - " + $0 }
-            if !entry.result.isEmpty { lines.append("     Mo: " + entry.result) }
+            if !entry.result.isEmpty { lines.append("     Momo: " + entry.result) }
             return lines.joined(separator: "\n")
         }.joined(separator: "\n\n")
     }
@@ -80,7 +80,7 @@ final class ActivityLog {
     private func makeWindow() {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 480),
                               styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
-        window.title = "Mo Activity"
+        window.title = "Momo Activity"
         window.isReleasedWhenClosed = false
         window.center()
         let scroll = NSTextView.scrollableTextView()

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Your yes for controlling this Mac from a Claude chat. It lasts an hour and is kept only in memory,
-/// so no file can be changed to turn it on. Quitting Mo turns it off.
+/// so no file can be changed to turn it on. Quitting Momo turns it off.
 final class ChatPermission: @unchecked Sendable {
     private let ask: @MainActor (String) -> Bool
     private let lock = NSLock()
@@ -25,7 +25,7 @@ final class ChatPermission: @unchecked Sendable {
         if refusedUntil > Date() { return false }
         let yes = DispatchQueue.main.sync {
             MainActor.assumeIsolated {
-                ask("A Claude chat wants to control this Mac through Mo.\n\nSay yes only if you just asked Claude to do something here. It lasts 1 hour. You can turn it off in Mo's menu.")
+                ask("A Claude chat wants to control this Mac through Momo.\n\nSay yes only if you just asked Claude to do something here. It lasts 1 hour. You can turn it off in Momo's menu.")
             }
         }
         if yes { set(true) } else { refusedUntil = Date().addingTimeInterval(600) }
